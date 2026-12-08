@@ -10,6 +10,7 @@
 ├── src/index_template.html  # 大屏模板（引用 assets/echarts.min.js）
 ├── examples/data.json       # 预生成聚合指标，可直接演示
 ├── docs/
+├── data/sample/            # 随仓库附带的练习数据与在线预览
 └── requirements.txt
 ```
 
@@ -17,7 +18,25 @@
 
 原始 `Sales.csv` 不入库；仓库自带聚合后的 `examples/data.json`（仅指标，不含订单明细），可直接生成大屏查看效果。接入自有数据时把同结构 CSV 放到 `data/Sales.csv`。
 
-> **本仓库不附带任何原始数据、密钥或个人身份信息。** 数据来源、字段口径、获取方式与处理说明见 [`docs/DATA.md`](docs/DATA.md)。
+> **随仓库附带的练习数据已脱敏、合成或来自公开数据集，不含任何个人身份信息、密钥或隐私内容。** 数据来源、字段含义、文件格式与注意事项见 [`docs/DATA.md`](docs/DATA.md)，下载入口见下方「练习数据」。
+
+## 练习数据 · 查看 / 下载
+
+本仓库附带可直接用于练习的数据。在 GitHub 上点开 CSV 可**在线查看表格**，进入文件详情页后用 `Raw` 或 `Download` **下载**；也可以 `git clone` 整个仓库一次性取回。
+
+| 文件 | 格式 | 规模 | 大小 | 性质 |
+|---|---|---|---|---|
+| [`data/sample/Sales.csv`](data/sample/Sales.csv) | CSV | 113036 行 × 18 列 | 14883 KB | Kaggle 公开数据集（全量） |
+| [`data/sample/Sales_preview_200.csv`](data/sample/Sales_preview_200.csv) | CSV | 200 行 × 18 列 | 27 KB | 在线预览（前 200 行） |
+
+清单与合规说明见 [`data/sample/README.md`](data/sample/README.md)，完整字段字典见 [`docs/DATA.md`](docs/DATA.md)。
+
+### 放到脚本能读的位置
+
+```bash
+python src/prepare_data.py --data data/sample/Sales.csv --out examples/data.json
+python src/build_dashboard.py
+```
 
 ## 运行 / 使用
 
